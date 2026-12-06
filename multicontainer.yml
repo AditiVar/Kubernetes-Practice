@@ -1,0 +1,19 @@
+kind: Pod                              
+apiVersion: v1                     
+metadata:                           
+  name: testpod                  
+spec:                                    
+  containers:                       
+  - name: c00                     
+    image: ubuntu              
+    command: ["/bin/bash", "-c", "while true; do echo Hello World; sleep 5 ; done"]
+  - name: c01                     
+    image: ubuntu              
+    command: ["/bin/bash", "-c", "while true; do echo Multi-Container-World; sleep 5 ; done"]
+  restartPolicy: Never         # Defaults to Always
+
+#kubectl logs testpod -c c00
+#kubectl exec -it testpod -c c00
+
+
+# This yml file to depicts the two containers in the pod
