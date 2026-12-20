@@ -1,0 +1,32 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: testpod4
+spec:
+  containers:
+  - name: c00
+    image: httpd
+    ports:
+      - containerPort: 80  
+
+
+# output
+# root@testpod4:/usr/local/apache2# curl http://localhost
+# <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+# <html>
+# <head>
+# <title>It works! Apache httpd</title>
+# </head>
+# <body>
+# <p>It works!</p>
+# </body>
+# </html>
+# root@testpod4:/usr/local/apache2# curl -Ik http://10.244.0.9:80
+# HTTP/1.1 200 OK
+# Date: Sun, 20 Dec 2026 10:11:18 GMT
+# Server: Apache/2.4.72 (Unix)
+# Last-Modified: Sun, 06 Dec 2026 21:25:29 GMT
+# ETag: "bf-661fdbf938440"
+# Accept-Ranges: bytes
+# Content-Length: 191
+# Content-Type: text/html
