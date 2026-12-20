@@ -1,0 +1,32 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: delhipod2
+  labels:                                                   
+    env: testing
+    class: pods
+spec:
+    containers:
+    - name: c00
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo Hello World; sleep 5 ; done"]
+      
+# output of the above but we ran multiple times with different labels
+# kubectl get pods --show-labels
+# NAME        READY   STATUS    RESTARTS       AGE    LABELS
+# delhipod    1/1     Running   1 (5m6s ago)   3d4h   class=pods,env=development
+# delhipod1   1/1     Running   1 (5m6s ago)   3d4h   class=pods,env=prod
+# delhipod2   1/1     Running   1 (5m6s ago)   3d4h   class=pods,env=testing
+# testpod     0/1     Unknown   0              3d4h   <none>
+# PS C:\Users\ASUS\Documents\AWS-HandsOn\Kubernetes\minikube> kubectl get pods  -l '!env'
+# NAME      READY   STATUS    RESTARTS   AGE
+# testpod   0/1     Unknown   0          3d4h
+# PS C:\Users\ASUS\Documents\AWS-HandsOn\Kubernetes\minikube> kubectl get pods  -l env
+# NAME        READY   STATUS    RESTARTS        AGE
+# delhipod    1/1     Running   1 (5m35s ago)   3d4h
+# delhipod1   1/1     Running   1 (5m35s ago)   3d4h
+# delhipod2   1/1     Running   1 (5m35s ago)   3d4h
+# PS C:\Users\ASUS\Documents\AWS-HandsOn\Kubernetes\minikube> kubectl get pods  -l 'env in (prod,testing)'
+# NAME        READY   STATUS    RESTARTS       AGE
+# delhipod1   1/1     Running   1 (6m7s ago)   3d4h
+# delhipod2   1/1     Running   1 (6m7s ago)   3d4h
