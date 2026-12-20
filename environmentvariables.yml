@@ -1,0 +1,28 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: environments
+spec:
+  containers:                     
+  - name: c00                     
+    image: ubuntu              
+    command: ["/bin/bash", "-c", "while true; do echo Hello World; sleep 5 ; done"]
+    env:                        # List of environment variables to be used inside the pod
+    - name: NAME
+      value: Aditi
+  restartPolicy: Never         # Defaults to Always
+
+# output
+# kubectl apply -f .\environmentvariabes.yml
+# pod/environments created
+# PS C:\Users\ASUS\Documents\AWS-HandsOn\Kubernetes\minikube> kubectl get pods
+# NAME           READY   STATUS    RESTARTS   AGE
+# environments   1/1     Running   0          4s
+# PS C:\Users\ASUS\Documents\AWS-HandsOn\Kubernetes\minikube> kubectl exec environments -- env
+# PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# HOSTNAME=environments
+# NAME=Aditi
+# KUBERNETES_PORT_443_TCP=tcp://10.96.0.1:443
+# KUBERNETES_PORT_443_TCP_PROTO=tcp
+# ...
+#As per above output we can able to see the env variables inside the container
